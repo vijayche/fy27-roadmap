@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FY27 Roadmap - Vijay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        walmart: {
+                            blue: {
+                                5: '#e5f1fc',
+                                10: '#cce3fa',
+                                50: '#5a9cf5',
+                                100: '#0053e2',
+                                110: '#004ac9',
+                                130: '#003da6',
+                                160: '#002d7a'
+                            },
+                            spark: {
+                                5: '#fff8e5',
+                                10: '#fff1cc',
+                                50: '#ffd966',
+                                100: '#ffc220',
+                                140: '#995213'
+                            },
+                            gray: {
+                                5: '#f8f8f8',
+                                10: '#f1f1f2',
+                                50: '#c4c5c7',
+                                100: '#76787a',
+                                160: '#2e2f32',
+                                180: '#1a1a1b'
+                            },
+                            green: {
+                                10: '#e6f4e1',
+                                100: '#2a8703'
+                            },
+                            red: {
+                                10: '#fde7e5',
+                                100: '#ea1100'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .quarter-cell ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            margin: 0;
+        }
+        .quarter-cell li {
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+        }
+        .filter-btn {
+            transition: all 0.2s ease;
+        }
+        .filter-btn.active {
+            background-color: #0053e2;
+            color: white;
+        }
+        .filter-btn:hover:not(.active) {
+            background-color: #e5f1fc;
+        }
+        tr.hidden-row {
+            display: none;
+        }
+        .tier-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+        }
+        .tier-1 {
+            background-color: #0053e2;
+            color: white;
+        }
+        .tier-2 {
+            background-color: #ffc220;
+            color: #2e2f32;
+        }
+    </style>
+</head>
+<body class="bg-walmart-gray-5 min-h-screen">
+    <!-- Header -->
+    <header class="bg-walmart-blue-100 text-white shadow-lg">
+        <div class="max-w-[1800px] mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <svg class="w-10 h-10" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 2L18.5 9.5H26L20 14.5L22.5 22L16 17.5L9.5 22L12 14.5L6 9.5H13.5L16 2Z" fill="#FFC220"/>
+                    </svg>
+                    <div>
+                        <h1 class="text-2xl font-bold">FY27 Roadmap</h1>
+                        <p class="text-walmart-blue-10 text-sm">Vijay's Team</p>
+                    </div>
+                </div>
+                <div class="text-sm text-walmart-blue-10">
+                    Last Updated: March 5, 2026
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="bg-white border-b border-walmart-gray-50 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-[1800px] mx-auto px-6 py-4">
+            <div class="flex flex-wrap gap-6">
+                <!-- Tier Filter -->
+                <div class="flex items-center gap-3">
+                    <label class="text-sm font-semibold text-walmart-gray-160">Tier:</label>
+                    <div class="flex gap-2">
+                        <button class="filter-btn active px-4 py-2 rounded-full border border-walmart-gray-50 text-sm font-medium" data-filter="tier" data-value="all">All</button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-walmart-gray-50 text-sm font-medium" data-filter="tier" data-value="1">Tier 1</button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-walmart-gray-50 text-sm font-medium" data-filter="tier" data-value="2">Tier 2</button>
+                    </div>
+                </div>
+
+                <!-- Lead Filter -->
+                <div class="flex items-center gap-3">
+                    <label class="text-sm font-semibold text-walmart-gray-160">Lead:</label>
+                    <div class="flex gap-2">
+                        <button class="filter-btn active px-4 py-2 rounded-full border border-walmart-gray-50 text-sm font-medium" data-filter="lead" data-value="all">All</button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-walmart-gray-50 text-sm font-medium" data-filter="lead" data-value="Yilei">Yilei</button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-walmart-gray-50 text-sm font-medium" data-filter="lead" data-value="Avie">Avie</button>
+                        <button class="filter-btn px-4 py-2 rounded-full border border-walmart-gray-50 text-sm font-medium" data-filter="lead" data-value="Yilei/Avie">Yilei/Avie</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Roadmap Table -->
+    <main class="max-w-[1800px] mx-auto px-6 py-6">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-walmart-gray-50">
+            <div class="overflow-x-auto">
+                <table class="w-full" id="roadmap-table">
+                    <thead>
+                        <tr class="bg-walmart-gray-10 border-b border-walmart-gray-50">
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-gray-160 uppercase tracking-wider w-16">Tier</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-gray-160 uppercase tracking-wider w-48">Pillar</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-gray-160 uppercase tracking-wider w-56">Initiative</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-blue-100 uppercase tracking-wider bg-walmart-blue-5">Q1</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-blue-100 uppercase tracking-wider">Q2</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-blue-100 uppercase tracking-wider bg-walmart-blue-5">Q3</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-blue-100 uppercase tracking-wider">Q4</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-walmart-gray-160 uppercase tracking-wider w-28">Lead</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-walmart-gray-50" id="roadmap-body">
+                        <!-- Row 1: QSR -->
+                        <tr class="hover:bg-walmart-gray-5 transition-colors" data-tier="1" data-lead="Yilei">
+                            <td class="px-4 py-4 align-top">
+                                <span class="tier-badge tier-1">1</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-medium text-walmart-gray-160">Expand Delivery & Accelerate Speed</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-semibold text-walmart-blue-100">Quick Service Restaurants</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>QSR Phase 1</li>
+                                    <li>QSR Improvements</li>
+                                    <li>Item Pickup Verification Flow</li>
+                                    <li>Cold Chain UX, Search</li>
+                                    <li>Unified Drop-off (One OTP/POD) for Mixed-Basket Orders</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Scale Subway to Chain</li>
+                                    <li>Flexible, QSR-specific Catchment Tool</li>
+                                    <li>Allow Drivers to remove QSR Order</li>
+                                    <li>Multi QSR PO chaining for single customer</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Launch Dunkin, McDonalds & Other QSRs</li>
+                                    <li>Scheduled Delivery</li>
+                                    <li>Upsell QSR to Scheduled Overflow Customer Orders</li>
+                                    <li>Order Readiness Prediction Model</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Chaining across multiple QSRs</li>
+                                    <li>Launch QSRs outside of Walmart</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-walmart-spark-10 text-walmart-spark-140">Yilei</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2: Sam's -->
+                        <tr class="hover:bg-walmart-gray-5 transition-colors" data-tier="1" data-lead="Yilei/Avie">
+                            <td class="px-4 py-4 align-top">
+                                <span class="tier-badge tier-1">1</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-medium text-walmart-gray-160">Expand Delivery & Accelerate Speed</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-semibold text-walmart-blue-100">Sam's</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Sams Pixel Catchment Pilot</li>
+                                    <li>WCP - Evergreen Batching, Amends</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Sams Pixel Catchment Scale</li>
+                                    <li>SF delivery</li>
+                                    <li>PR Delivery</li>
+                                    <li>Sams Evergreen Batching</li>
+                                    <li>Sams Alcohol Delivery</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Sams IP Phase 1</li>
+                                    <li>Sam's Rx via LMD Rails</li>
+                                    <li>Multi-Box Delivery</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Expanded Delivery Hours</li>
+                                    <li>OTP for High-Value Items</li>
+                                    <li>Sam's Optical</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-walmart-green-10 text-walmart-green-100">Yilei/Avie</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3: B2B & Institutional -->
+                        <tr class="hover:bg-walmart-gray-5 transition-colors" data-tier="1" data-lead="Yilei/Avie">
+                            <td class="px-4 py-4 align-top">
+                                <span class="tier-badge tier-1">1</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-medium text-walmart-gray-160">Profitable Growth</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-semibold text-walmart-blue-100">B2B & Institutional Deliveries</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <span class="text-walmart-gray-100 text-sm italic">—</span>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Military Base DSP Delivery Pilot</li>
+                                    <li>Institutional Delivery</li>
+                                    <li>InHome pilot continuation</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Scale Military Base Delivery</li>
+                                    <li>College Campus Delivery Pilot</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Dynamic Delivery Instruction (TBC)</li>
+                                    <li>Delivery Address Reroute (TBC)</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-walmart-green-10 text-walmart-green-100">Yilei/Avie</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4: 3P Shopper Deliveries -->
+                        <tr class="hover:bg-walmart-gray-5 transition-colors" data-tier="1" data-lead="Avie">
+                            <td class="px-4 py-4 align-top">
+                                <span class="tier-badge tier-1">1</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-medium text-walmart-gray-160">Profitable Growth</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-semibold text-walmart-blue-100">3P Shopper Deliveries</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <span class="text-walmart-gray-100 text-sm italic">—</span>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <span class="text-walmart-gray-100 text-sm italic">—</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Uber as (Backup) Shopper Carrier V1</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Uber as Backup Shopper Carrier V2</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-walmart-blue-10 text-walmart-blue-130">Avie</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 5: Foundational AI -->
+                        <tr class="hover:bg-walmart-gray-5 transition-colors" data-tier="1" data-lead="Yilei">
+                            <td class="px-4 py-4 align-top">
+                                <span class="tier-badge tier-1">1</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-medium text-walmart-gray-160">Platform</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-semibold text-walmart-blue-100">Foundational AI</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Driver Chatbot V1: FAQ questions</li>
+                                    <li>Insights Agent V1</li>
+                                    <li>LMD 360 - Agent Ready Data Platform V1</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Driver Chatbot V2: Support via real-time API Access & Proactive Companion</li>
+                                    <li>Pixie support</li>
+                                    <li>RCA Agent</li>
+                                    <li>Business Context as a Service</li>
+                                    <li>Metrics Store as a Service</li>
+                                    <li>LMD 360 - Agent Data Platform V2</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Shopper-Customer AI V1</li>
+                                    <li>Pixie support</li>
+                                    <li>POD AI Verification</li>
+                                    <li>Fraud AI</li>
+                                    <li>LMD 360 - Agent Data Platform V3</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <span class="text-walmart-gray-100 text-sm italic">—</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-walmart-spark-10 text-walmart-spark-140">Yilei</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 6: Carrier Orchestration 2.0 (Tier 1) -->
+                        <tr class="hover:bg-walmart-gray-5 transition-colors" data-tier="1" data-lead="Avie">
+                            <td class="px-4 py-4 align-top">
+                                <span class="tier-badge tier-1">1</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-medium text-walmart-gray-160">Platform</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-semibold text-walmart-blue-100">Automate Carrier Selection/Orchestration 2.0</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Uber Smart Staging Chain Rollout</li>
+                                    <li>Burq Pilot</li>
+                                    <li>Redesign DSP Check-in to smoothen Dispense for Van trips</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>MCOP Phase 1</li>
+                                    <li>Order – Carrier eligibility mapping</li>
+                                    <li>DSP State Machine V2 (Driver reassignment aware)</li>
+                                    <li>Carrier capacity ingestion (B2B and SDAS)</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>MCOP Phase 2</li>
+                                    <li>Carrier performance ranking</li>
+                                    <li>Rate engine</li>
+                                    <li>Consume Spark & DSP Driver supply</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>MCOP Phase 3</li>
+                                    <li>Automated recovery/order rescue</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-walmart-blue-10 text-walmart-blue-130">Avie</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 7: Carrier Orchestration 2.0 (Tier 2) -->
+                        <tr class="hover:bg-walmart-gray-5 transition-colors" data-tier="2" data-lead="Avie">
+                            <td class="px-4 py-4 align-top">
+                                <span class="tier-badge tier-2">2</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-medium text-walmart-gray-160">Platform</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="text-sm font-semibold text-walmart-blue-100">Automate Carrier Selection/Orchestration 2.0</span>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <span class="text-walmart-gray-100 text-sm italic">—</span>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>Secure HandOff</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top bg-walmart-blue-5 quarter-cell">
+                                <ul class="text-walmart-gray-160">
+                                    <li>3P Sorting for Depots</li>
+                                </ul>
+                            </td>
+                            <td class="px-4 py-4 align-top quarter-cell">
+                                <span class="text-walmart-gray-100 text-sm italic">—</span>
+                            </td>
+                            <td class="px-4 py-4 align-top">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-walmart-blue-10 text-walmart-blue-130">Avie</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-lg p-4 border border-walmart-gray-50 shadow-sm">
+                <div class="text-2xl font-bold text-walmart-blue-100" id="total-count">7</div>
+                <div class="text-sm text-walmart-gray-100">Total Initiatives</div>
+            </div>
+            <div class="bg-white rounded-lg p-4 border border-walmart-gray-50 shadow-sm">
+                <div class="text-2xl font-bold text-walmart-blue-100" id="tier1-count">6</div>
+                <div class="text-sm text-walmart-gray-100">Tier 1 Initiatives</div>
+            </div>
+            <div class="bg-white rounded-lg p-4 border border-walmart-gray-50 shadow-sm">
+                <div class="text-2xl font-bold text-walmart-spark-100" id="tier2-count">1</div>
+                <div class="text-sm text-walmart-gray-100">Tier 2 Initiatives</div>
+            </div>
+            <div class="bg-white rounded-lg p-4 border border-walmart-gray-50 shadow-sm">
+                <div class="text-2xl font-bold text-walmart-green-100" id="visible-count">7</div>
+                <div class="text-sm text-walmart-gray-100">Showing</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-walmart-gray-10 border-t border-walmart-gray-50 mt-8">
+        <div class="max-w-[1800px] mx-auto px-6 py-4 text-center text-sm text-walmart-gray-100">
+            FY27 Roadmap - Vijay's Team | Generated by Code Puppy 🐶
+        </div>
+    </footer>
+
+    <script>
+        // Filter state
+        const filters = {
+            tier: 'all',
+            lead: 'all'
+        };
+
+        // Get all filter buttons
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const rows = document.querySelectorAll('#roadmap-body tr');
+
+        // Handle filter button clicks
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filterType = btn.dataset.filter;
+                const filterValue = btn.dataset.value;
+
+                // Update filter state
+                filters[filterType] = filterValue;
+
+                // Update button states
+                filterButtons.forEach(b => {
+                    if (b.dataset.filter === filterType) {
+                        b.classList.toggle('active', b.dataset.value === filterValue);
+                    }
+                });
+
+                // Apply filters
+                applyFilters();
+            });
+        });
+
+        function applyFilters() {
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const rowTier = row.dataset.tier;
+                const rowLead = row.dataset.lead;
+
+                const tierMatch = filters.tier === 'all' || rowTier === filters.tier;
+                const leadMatch = filters.lead === 'all' || rowLead === filters.lead;
+
+                if (tierMatch && leadMatch) {
+                    row.classList.remove('hidden-row');
+                    visibleCount++;
+                } else {
+                    row.classList.add('hidden-row');
+                }
+            });
+
+            // Update visible count
+            document.getElementById('visible-count').textContent = visibleCount;
+        }
+    </script>
+</body>
+</html>
